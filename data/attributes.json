@@ -1,18 +1,26 @@
 {
-  "version": 1,
-  "updatedAt": "2026-12-15T05:56:57.354Z",
+  "version": 3,
+  "updatedAt": "2026-12-15T06:19:38.074Z",
   "damageTypes": [
     {
-      "id": "dt_kinetic",
-      "name": "动能穿甲"
+      "id": "dt_mxob93yn",
+      "name": "小口径动能"
     },
     {
-      "id": "dt_explosive",
-      "name": "高爆破片"
+      "id": "dt_mxob9ar1",
+      "name": "小口径化学能"
     },
     {
-      "id": "dt_small_arms",
-      "name": "轻武器火力"
+      "id": "dt_mxob9muq",
+      "name": "大口径动能"
+    },
+    {
+      "id": "dt_mxob9qni",
+      "name": "大口径化学能"
+    },
+    {
+      "id": "dt_mxob9vgp",
+      "name": "远程火炮"
     }
   ],
   "weapons": [
@@ -97,31 +105,31 @@
   ],
   "headquarters": [
     {
-      "id": "hq_combined_arms",
-      "name": "合成突击参谋部",
-      "maxOrganization": 16,
-      "maxTrainingPoints": 120,
-      "maxLogisticsPoints": 130,
-      "dynamicLogisticsCapacity": 45,
-      "communicationBandwidthMbps": 36
+      "id": "hq_mxob4xyv",
+      "name": "装甲突击",
+      "maxOrganization": 6000,
+      "maxTrainingPoints": 10000,
+      "maxLogisticsPoints": 5000,
+      "dynamicLogisticsCapacity": 200,
+      "communicationBandwidthMbps": 500
     },
     {
-      "id": "hq_info_warfare",
-      "name": "信息化联合作战参谋部",
-      "maxOrganization": 14,
-      "maxTrainingPoints": 145,
-      "maxLogisticsPoints": 115,
-      "dynamicLogisticsCapacity": 40,
-      "communicationBandwidthMbps": 52
+      "id": "hq_mxob60rl",
+      "name": "电子对抗",
+      "maxOrganization": 4500,
+      "maxTrainingPoints": 15000,
+      "maxLogisticsPoints": 3500,
+      "dynamicLogisticsCapacity": 150,
+      "communicationBandwidthMbps": 800
     },
     {
-      "id": "hq_heavy_artillery",
-      "name": "重装火力集团参谋部",
-      "maxOrganization": 18,
-      "maxTrainingPoints": 110,
-      "maxLogisticsPoints": 160,
-      "dynamicLogisticsCapacity": 65,
-      "communicationBandwidthMbps": 32
+      "id": "hq_mxob7d4w",
+      "name": "信息作战",
+      "maxOrganization": 5000,
+      "maxTrainingPoints": 12000,
+      "maxLogisticsPoints": 4500,
+      "dynamicLogisticsCapacity": 150,
+      "communicationBandwidthMbps": 600
     }
   ],
   "units": [
@@ -139,7 +147,12 @@
       "resistances": {
         "dt_kinetic": 0.25,
         "dt_explosive": 0.3,
-        "dt_small_arms": 0.45
+        "dt_small_arms": 0.45,
+        "dt_mxob93yn": 0,
+        "dt_mxob9ar1": 0,
+        "dt_mxob9muq": 0,
+        "dt_mxob9qni": 0,
+        "dt_mxob9vgp": 0
       },
       "detectionRadius": {
         "concealed": 9,
@@ -192,7 +205,12 @@
       "resistances": {
         "dt_kinetic": 0.55,
         "dt_explosive": 0.5,
-        "dt_small_arms": 0.9
+        "dt_small_arms": 0.9,
+        "dt_mxob93yn": 0,
+        "dt_mxob9ar1": 0,
+        "dt_mxob9muq": 0,
+        "dt_mxob9qni": 0,
+        "dt_mxob9vgp": 0
       },
       "detectionRadius": {
         "concealed": 16,
@@ -244,7 +262,12 @@
       "resistances": {
         "dt_kinetic": 0.3,
         "dt_explosive": 0.35,
-        "dt_small_arms": 0.75
+        "dt_small_arms": 0.75,
+        "dt_mxob93yn": 0,
+        "dt_mxob9ar1": 0,
+        "dt_mxob9muq": 0,
+        "dt_mxob9qni": 0,
+        "dt_mxob9vgp": 0
       },
       "detectionRadius": {
         "concealed": 8,
@@ -298,7 +321,12 @@
       "resistances": {
         "dt_kinetic": 0.2,
         "dt_explosive": 0.25,
-        "dt_small_arms": 0.65
+        "dt_small_arms": 0.65,
+        "dt_mxob93yn": 0,
+        "dt_mxob9ar1": 0,
+        "dt_mxob9muq": 0,
+        "dt_mxob9qni": 0,
+        "dt_mxob9vgp": 0
       },
       "detectionRadius": {
         "concealed": 15,
@@ -348,7 +376,12 @@
       "resistances": {
         "dt_kinetic": 0.15,
         "dt_explosive": 0.2,
-        "dt_small_arms": 0.6
+        "dt_small_arms": 0.6,
+        "dt_mxob93yn": 0,
+        "dt_mxob9ar1": 0,
+        "dt_mxob9muq": 0,
+        "dt_mxob9qni": 0,
+        "dt_mxob9vgp": 0
       },
       "detectionRadius": {
         "concealed": 10,
@@ -406,7 +439,12 @@
       "resistances": {
         "dt_kinetic": 0.15,
         "dt_explosive": 0.2,
-        "dt_small_arms": 0.55
+        "dt_small_arms": 0.55,
+        "dt_mxob93yn": 0,
+        "dt_mxob9ar1": 0,
+        "dt_mxob9muq": 0,
+        "dt_mxob9qni": 0,
+        "dt_mxob9vgp": 0
       },
       "detectionRadius": {
         "concealed": 11,
