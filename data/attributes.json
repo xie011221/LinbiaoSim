@@ -1,6 +1,6 @@
 {
-  "version": 3,
-  "updatedAt": "2026-12-15T06:19:38.074Z",
+  "version": 5,
+  "updatedAt": "2026-12-15T06:45:42.119Z",
   "damageTypes": [
     {
       "id": "dt_mxob93yn",
@@ -134,301 +134,6 @@
   ],
   "units": [
     {
-      "id": "unit_mech_inf",
-      "name": "机械化步兵排",
-      "organizationCost": 2,
-      "trainingCost": 12,
-      "logisticsCost": 12,
-      "dynamicLogisticsCost": 2,
-      "weaponIds": [
-        "wpn_rifle_mg",
-        "wpn_atgm"
-      ],
-      "resistances": {
-        "dt_kinetic": 0.25,
-        "dt_explosive": 0.3,
-        "dt_small_arms": 0.45,
-        "dt_mxob93yn": 0,
-        "dt_mxob9ar1": 0,
-        "dt_mxob9muq": 0,
-        "dt_mxob9qni": 0,
-        "dt_mxob9vgp": 0
-      },
-      "detectionRadius": {
-        "concealed": 9,
-        "unconcealed": 18,
-        "combat": 28
-      },
-      "reconRadiusMeters": 24,
-      "communicationBandwidthMbps": 4,
-      "maxHp": 180,
-      "moveSpeedMps": 11,
-      "icon": {
-        "shapes": [
-          {
-            "id": "s1",
-            "type": "rect",
-            "x": 50,
-            "y": 50,
-            "width": 72,
-            "height": 50,
-            "fill": "faction",
-            "stroke": "white",
-            "strokeWidth": 4
-          },
-          {
-            "id": "s2",
-            "type": "cross",
-            "x": 50,
-            "y": 50,
-            "width": 68,
-            "height": 46,
-            "fill": "none",
-            "stroke": "white",
-            "strokeWidth": 4
-          }
-        ]
-      },
-      "isLongRangeArtillery": false
-    },
-    {
-      "id": "unit_mbt",
-      "name": "主战坦克排",
-      "organizationCost": 3,
-      "trainingCost": 24,
-      "logisticsCost": 26,
-      "dynamicLogisticsCost": 5,
-      "weaponIds": [
-        "wpn_tank_125",
-        "wpn_coax_hmg"
-      ],
-      "resistances": {
-        "dt_kinetic": 0.55,
-        "dt_explosive": 0.5,
-        "dt_small_arms": 0.9,
-        "dt_mxob93yn": 0,
-        "dt_mxob9ar1": 0,
-        "dt_mxob9muq": 0,
-        "dt_mxob9qni": 0,
-        "dt_mxob9vgp": 0
-      },
-      "detectionRadius": {
-        "concealed": 16,
-        "unconcealed": 26,
-        "combat": 38
-      },
-      "reconRadiusMeters": 22,
-      "communicationBandwidthMbps": 6,
-      "maxHp": 320,
-      "moveSpeedMps": 15,
-      "icon": {
-        "shapes": [
-          {
-            "id": "s1",
-            "type": "rect",
-            "x": 50,
-            "y": 50,
-            "width": 74,
-            "height": 52,
-            "fill": "faction",
-            "stroke": "white",
-            "strokeWidth": 4
-          },
-          {
-            "id": "s2",
-            "type": "circle",
-            "x": 50,
-            "y": 50,
-            "width": 50,
-            "height": 28,
-            "fill": "none",
-            "stroke": "white",
-            "strokeWidth": 4
-          }
-        ]
-      },
-      "isLongRangeArtillery": false
-    },
-    {
-      "id": "unit_recon_veh",
-      "name": "装甲侦察车",
-      "organizationCost": 2,
-      "trainingCost": 20,
-      "logisticsCost": 14,
-      "dynamicLogisticsCost": 3,
-      "weaponIds": [
-        "wpn_autocannon_30"
-      ],
-      "resistances": {
-        "dt_kinetic": 0.3,
-        "dt_explosive": 0.35,
-        "dt_small_arms": 0.75,
-        "dt_mxob93yn": 0,
-        "dt_mxob9ar1": 0,
-        "dt_mxob9muq": 0,
-        "dt_mxob9qni": 0,
-        "dt_mxob9vgp": 0
-      },
-      "detectionRadius": {
-        "concealed": 8,
-        "unconcealed": 15,
-        "combat": 25
-      },
-      "reconRadiusMeters": 46,
-      "communicationBandwidthMbps": 6,
-      "maxHp": 190,
-      "moveSpeedMps": 21,
-      "icon": {
-        "shapes": [
-          {
-            "id": "s1",
-            "type": "diamond",
-            "x": 50,
-            "y": 50,
-            "width": 72,
-            "height": 56,
-            "fill": "faction",
-            "stroke": "white",
-            "strokeWidth": 4
-          },
-          {
-            "id": "s2",
-            "type": "line",
-            "x": 24,
-            "y": 68,
-            "x2": 76,
-            "y2": 32,
-            "width": 0,
-            "height": 0,
-            "fill": "none",
-            "stroke": "white",
-            "strokeWidth": 4
-          }
-        ]
-      },
-      "isLongRangeArtillery": false
-    },
-    {
-      "id": "unit_spg_155",
-      "name": "自行远程榴弹炮连",
-      "organizationCost": 3,
-      "trainingCost": 22,
-      "logisticsCost": 30,
-      "dynamicLogisticsCost": 6,
-      "weaponIds": [
-        "wpn_howitzer_155"
-      ],
-      "resistances": {
-        "dt_kinetic": 0.2,
-        "dt_explosive": 0.25,
-        "dt_small_arms": 0.65,
-        "dt_mxob93yn": 0,
-        "dt_mxob9ar1": 0,
-        "dt_mxob9muq": 0,
-        "dt_mxob9qni": 0,
-        "dt_mxob9vgp": 0
-      },
-      "detectionRadius": {
-        "concealed": 15,
-        "unconcealed": 25,
-        "combat": 42
-      },
-      "reconRadiusMeters": 18,
-      "communicationBandwidthMbps": 7,
-      "maxHp": 210,
-      "moveSpeedMps": 12,
-      "icon": {
-        "shapes": [
-          {
-            "id": "s1",
-            "type": "rect",
-            "x": 50,
-            "y": 50,
-            "width": 72,
-            "height": 52,
-            "fill": "faction",
-            "stroke": "white",
-            "strokeWidth": 4
-          },
-          {
-            "id": "s2",
-            "type": "circle",
-            "x": 50,
-            "y": 50,
-            "width": 24,
-            "height": 24,
-            "fill": "white",
-            "stroke": "white",
-            "strokeWidth": 2
-          }
-        ]
-      },
-      "isLongRangeArtillery": true
-    },
-    {
-      "id": "unit_ew_jammer",
-      "name": "电子对抗干扰车",
-      "organizationCost": 2,
-      "trainingCost": 26,
-      "logisticsCost": 18,
-      "dynamicLogisticsCost": 5,
-      "weaponIds": [],
-      "resistances": {
-        "dt_kinetic": 0.15,
-        "dt_explosive": 0.2,
-        "dt_small_arms": 0.6,
-        "dt_mxob93yn": 0,
-        "dt_mxob9ar1": 0,
-        "dt_mxob9muq": 0,
-        "dt_mxob9qni": 0,
-        "dt_mxob9vgp": 0
-      },
-      "detectionRadius": {
-        "concealed": 10,
-        "unconcealed": 19,
-        "combat": 40
-      },
-      "reconRadiusMeters": 26,
-      "communicationBandwidthMbps": 8,
-      "maxHp": 160,
-      "moveSpeedMps": 15,
-      "icon": {
-        "shapes": [
-          {
-            "id": "s1",
-            "type": "rect",
-            "x": 50,
-            "y": 50,
-            "width": 72,
-            "height": 52,
-            "fill": "faction",
-            "stroke": "white",
-            "strokeWidth": 4
-          },
-          {
-            "id": "s2",
-            "type": "triangle",
-            "x": 50,
-            "y": 50,
-            "width": 34,
-            "height": 30,
-            "fill": "accent",
-            "stroke": "white",
-            "strokeWidth": 3
-          }
-        ]
-      },
-      "ewSpec": {
-        "enabled": true,
-        "maxJammingRadiusMeters": 950,
-        "maxJammingAngleDeg": 110,
-        "minJammingAngleDeg": 25,
-        "maxPowerDurationSec": 50,
-        "warmupTimeSec": 3.5
-      },
-      "isLongRangeArtillery": false
-    },
-    {
       "id": "unit_counter_battery",
       "name": "反炮兵定位雷达车",
       "organizationCost": 2,
@@ -484,6 +189,60 @@
       "counterBatterySpec": {
         "enabled": true,
         "locateTimeSec": 4.5
+      },
+      "isLongRangeArtillery": false
+    },
+    {
+      "id": "unit_mxoc6541",
+      "name": "坦克连",
+      "organizationCost": 2,
+      "trainingCost": 15,
+      "logisticsCost": 15,
+      "dynamicLogisticsCost": 3,
+      "weaponIds": [
+        "wpn_tank_125"
+      ],
+      "resistances": {
+        "dt_mxob93yn": 0,
+        "dt_mxob9ar1": 0,
+        "dt_mxob9muq": 0,
+        "dt_mxob9qni": 0,
+        "dt_mxob9vgp": 0
+      },
+      "detectionRadius": {
+        "concealed": 10,
+        "unconcealed": 20,
+        "combat": 32
+      },
+      "reconRadiusMeters": 24,
+      "communicationBandwidthMbps": 5,
+      "maxHp": 16,
+      "moveSpeedMps": 14,
+      "icon": {
+        "shapes": [
+          {
+            "id": "sh_mxoc6541",
+            "type": "rect",
+            "x": 50,
+            "y": 50,
+            "width": 70,
+            "height": 50,
+            "fill": "faction",
+            "stroke": "white",
+            "strokeWidth": 4
+          },
+          {
+            "id": "sh_mxoc6ub7",
+            "type": "circle",
+            "x": 50,
+            "y": 50,
+            "width": 30,
+            "height": 30,
+            "fill": "white",
+            "stroke": "white",
+            "strokeWidth": 3
+          }
+        ]
       },
       "isLongRangeArtillery": false
     }
