@@ -1,0 +1,453 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-15T05:56:57.354Z",
+  "damageTypes": [
+    {
+      "id": "dt_kinetic",
+      "name": "动能穿甲"
+    },
+    {
+      "id": "dt_explosive",
+      "name": "高爆破片"
+    },
+    {
+      "id": "dt_small_arms",
+      "name": "轻武器火力"
+    }
+  ],
+  "weapons": [
+    {
+      "id": "wpn_rifle_mg",
+      "name": "班组步机枪",
+      "damageTypeId": "dt_small_arms",
+      "damageCategory": "single",
+      "blastRadiusMeters": 0,
+      "damage": 16,
+      "rangeMeters": 380,
+      "cycleTimeSec": 2,
+      "reloadTimeSec": 6,
+      "totalAmmo": 24,
+      "resupplyDynamicLogisticsCost": 2
+    },
+    {
+      "id": "wpn_atgm",
+      "name": "重型反坦克导弹",
+      "damageTypeId": "dt_kinetic",
+      "damageCategory": "single",
+      "blastRadiusMeters": 0,
+      "damage": 65,
+      "rangeMeters": 780,
+      "cycleTimeSec": 6,
+      "reloadTimeSec": 14,
+      "totalAmmo": 6,
+      "resupplyDynamicLogisticsCost": 6
+    },
+    {
+      "id": "wpn_tank_125",
+      "name": "125mm坦克滑膛炮",
+      "damageTypeId": "dt_kinetic",
+      "damageCategory": "single",
+      "blastRadiusMeters": 0,
+      "damage": 78,
+      "rangeMeters": 680,
+      "cycleTimeSec": 5,
+      "reloadTimeSec": 12,
+      "totalAmmo": 16,
+      "resupplyDynamicLogisticsCost": 8
+    },
+    {
+      "id": "wpn_coax_hmg",
+      "name": "车载并列重机枪",
+      "damageTypeId": "dt_small_arms",
+      "damageCategory": "single",
+      "blastRadiusMeters": 0,
+      "damage": 14,
+      "rangeMeters": 420,
+      "cycleTimeSec": 1.5,
+      "reloadTimeSec": 5,
+      "totalAmmo": 32,
+      "resupplyDynamicLogisticsCost": 2
+    },
+    {
+      "id": "wpn_autocannon_30",
+      "name": "30mm速射机关炮",
+      "damageTypeId": "dt_kinetic",
+      "damageCategory": "single",
+      "blastRadiusMeters": 0,
+      "damage": 28,
+      "rangeMeters": 520,
+      "cycleTimeSec": 1.8,
+      "reloadTimeSec": 7,
+      "totalAmmo": 24,
+      "resupplyDynamicLogisticsCost": 4
+    },
+    {
+      "id": "wpn_howitzer_155",
+      "name": "155mm远程加榴炮",
+      "damageTypeId": "dt_explosive",
+      "damageCategory": "area",
+      "blastRadiusMeters": 120,
+      "damage": 95,
+      "rangeMeters": 2600,
+      "cycleTimeSec": 7.5,
+      "reloadTimeSec": 18,
+      "totalAmmo": 10,
+      "resupplyDynamicLogisticsCost": 14
+    }
+  ],
+  "headquarters": [
+    {
+      "id": "hq_combined_arms",
+      "name": "合成突击参谋部",
+      "maxOrganization": 16,
+      "maxTrainingPoints": 120,
+      "maxLogisticsPoints": 130,
+      "dynamicLogisticsCapacity": 45,
+      "communicationBandwidthMbps": 36
+    },
+    {
+      "id": "hq_info_warfare",
+      "name": "信息化联合作战参谋部",
+      "maxOrganization": 14,
+      "maxTrainingPoints": 145,
+      "maxLogisticsPoints": 115,
+      "dynamicLogisticsCapacity": 40,
+      "communicationBandwidthMbps": 52
+    },
+    {
+      "id": "hq_heavy_artillery",
+      "name": "重装火力集团参谋部",
+      "maxOrganization": 18,
+      "maxTrainingPoints": 110,
+      "maxLogisticsPoints": 160,
+      "dynamicLogisticsCapacity": 65,
+      "communicationBandwidthMbps": 32
+    }
+  ],
+  "units": [
+    {
+      "id": "unit_mech_inf",
+      "name": "机械化步兵排",
+      "organizationCost": 2,
+      "trainingCost": 12,
+      "logisticsCost": 12,
+      "dynamicLogisticsCost": 2,
+      "weaponIds": [
+        "wpn_rifle_mg",
+        "wpn_atgm"
+      ],
+      "resistances": {
+        "dt_kinetic": 0.25,
+        "dt_explosive": 0.3,
+        "dt_small_arms": 0.45
+      },
+      "detectionRadius": {
+        "concealed": 9,
+        "unconcealed": 18,
+        "combat": 28
+      },
+      "reconRadiusMeters": 24,
+      "communicationBandwidthMbps": 4,
+      "maxHp": 180,
+      "moveSpeedMps": 11,
+      "icon": {
+        "shapes": [
+          {
+            "id": "s1",
+            "type": "rect",
+            "x": 50,
+            "y": 50,
+            "width": 72,
+            "height": 50,
+            "fill": "faction",
+            "stroke": "white",
+            "strokeWidth": 4
+          },
+          {
+            "id": "s2",
+            "type": "cross",
+            "x": 50,
+            "y": 50,
+            "width": 68,
+            "height": 46,
+            "fill": "none",
+            "stroke": "white",
+            "strokeWidth": 4
+          }
+        ]
+      },
+      "isLongRangeArtillery": false
+    },
+    {
+      "id": "unit_mbt",
+      "name": "主战坦克排",
+      "organizationCost": 3,
+      "trainingCost": 24,
+      "logisticsCost": 26,
+      "dynamicLogisticsCost": 5,
+      "weaponIds": [
+        "wpn_tank_125",
+        "wpn_coax_hmg"
+      ],
+      "resistances": {
+        "dt_kinetic": 0.55,
+        "dt_explosive": 0.5,
+        "dt_small_arms": 0.9
+      },
+      "detectionRadius": {
+        "concealed": 16,
+        "unconcealed": 26,
+        "combat": 38
+      },
+      "reconRadiusMeters": 22,
+      "communicationBandwidthMbps": 6,
+      "maxHp": 320,
+      "moveSpeedMps": 15,
+      "icon": {
+        "shapes": [
+          {
+            "id": "s1",
+            "type": "rect",
+            "x": 50,
+            "y": 50,
+            "width": 74,
+            "height": 52,
+            "fill": "faction",
+            "stroke": "white",
+            "strokeWidth": 4
+          },
+          {
+            "id": "s2",
+            "type": "circle",
+            "x": 50,
+            "y": 50,
+            "width": 50,
+            "height": 28,
+            "fill": "none",
+            "stroke": "white",
+            "strokeWidth": 4
+          }
+        ]
+      },
+      "isLongRangeArtillery": false
+    },
+    {
+      "id": "unit_recon_veh",
+      "name": "装甲侦察车",
+      "organizationCost": 2,
+      "trainingCost": 20,
+      "logisticsCost": 14,
+      "dynamicLogisticsCost": 3,
+      "weaponIds": [
+        "wpn_autocannon_30"
+      ],
+      "resistances": {
+        "dt_kinetic": 0.3,
+        "dt_explosive": 0.35,
+        "dt_small_arms": 0.75
+      },
+      "detectionRadius": {
+        "concealed": 8,
+        "unconcealed": 15,
+        "combat": 25
+      },
+      "reconRadiusMeters": 46,
+      "communicationBandwidthMbps": 6,
+      "maxHp": 190,
+      "moveSpeedMps": 21,
+      "icon": {
+        "shapes": [
+          {
+            "id": "s1",
+            "type": "diamond",
+            "x": 50,
+            "y": 50,
+            "width": 72,
+            "height": 56,
+            "fill": "faction",
+            "stroke": "white",
+            "strokeWidth": 4
+          },
+          {
+            "id": "s2",
+            "type": "line",
+            "x": 24,
+            "y": 68,
+            "x2": 76,
+            "y2": 32,
+            "width": 0,
+            "height": 0,
+            "fill": "none",
+            "stroke": "white",
+            "strokeWidth": 4
+          }
+        ]
+      },
+      "isLongRangeArtillery": false
+    },
+    {
+      "id": "unit_spg_155",
+      "name": "自行远程榴弹炮连",
+      "organizationCost": 3,
+      "trainingCost": 22,
+      "logisticsCost": 30,
+      "dynamicLogisticsCost": 6,
+      "weaponIds": [
+        "wpn_howitzer_155"
+      ],
+      "resistances": {
+        "dt_kinetic": 0.2,
+        "dt_explosive": 0.25,
+        "dt_small_arms": 0.65
+      },
+      "detectionRadius": {
+        "concealed": 15,
+        "unconcealed": 25,
+        "combat": 42
+      },
+      "reconRadiusMeters": 18,
+      "communicationBandwidthMbps": 7,
+      "maxHp": 210,
+      "moveSpeedMps": 12,
+      "icon": {
+        "shapes": [
+          {
+            "id": "s1",
+            "type": "rect",
+            "x": 50,
+            "y": 50,
+            "width": 72,
+            "height": 52,
+            "fill": "faction",
+            "stroke": "white",
+            "strokeWidth": 4
+          },
+          {
+            "id": "s2",
+            "type": "circle",
+            "x": 50,
+            "y": 50,
+            "width": 24,
+            "height": 24,
+            "fill": "white",
+            "stroke": "white",
+            "strokeWidth": 2
+          }
+        ]
+      },
+      "isLongRangeArtillery": true
+    },
+    {
+      "id": "unit_ew_jammer",
+      "name": "电子对抗干扰车",
+      "organizationCost": 2,
+      "trainingCost": 26,
+      "logisticsCost": 18,
+      "dynamicLogisticsCost": 5,
+      "weaponIds": [],
+      "resistances": {
+        "dt_kinetic": 0.15,
+        "dt_explosive": 0.2,
+        "dt_small_arms": 0.6
+      },
+      "detectionRadius": {
+        "concealed": 10,
+        "unconcealed": 19,
+        "combat": 40
+      },
+      "reconRadiusMeters": 26,
+      "communicationBandwidthMbps": 8,
+      "maxHp": 160,
+      "moveSpeedMps": 15,
+      "icon": {
+        "shapes": [
+          {
+            "id": "s1",
+            "type": "rect",
+            "x": 50,
+            "y": 50,
+            "width": 72,
+            "height": 52,
+            "fill": "faction",
+            "stroke": "white",
+            "strokeWidth": 4
+          },
+          {
+            "id": "s2",
+            "type": "triangle",
+            "x": 50,
+            "y": 50,
+            "width": 34,
+            "height": 30,
+            "fill": "accent",
+            "stroke": "white",
+            "strokeWidth": 3
+          }
+        ]
+      },
+      "ewSpec": {
+        "enabled": true,
+        "maxJammingRadiusMeters": 950,
+        "maxJammingAngleDeg": 110,
+        "minJammingAngleDeg": 25,
+        "maxPowerDurationSec": 50,
+        "warmupTimeSec": 3.5
+      },
+      "isLongRangeArtillery": false
+    },
+    {
+      "id": "unit_counter_battery",
+      "name": "反炮兵定位雷达车",
+      "organizationCost": 2,
+      "trainingCost": 24,
+      "logisticsCost": 18,
+      "dynamicLogisticsCost": 4,
+      "weaponIds": [],
+      "resistances": {
+        "dt_kinetic": 0.15,
+        "dt_explosive": 0.2,
+        "dt_small_arms": 0.55
+      },
+      "detectionRadius": {
+        "concealed": 11,
+        "unconcealed": 20,
+        "combat": 32
+      },
+      "reconRadiusMeters": 28,
+      "communicationBandwidthMbps": 7,
+      "maxHp": 155,
+      "moveSpeedMps": 14,
+      "icon": {
+        "shapes": [
+          {
+            "id": "s1",
+            "type": "circle",
+            "x": 50,
+            "y": 50,
+            "width": 66,
+            "height": 66,
+            "fill": "faction",
+            "stroke": "white",
+            "strokeWidth": 4
+          },
+          {
+            "id": "s2",
+            "type": "diamond",
+            "x": 50,
+            "y": 50,
+            "width": 34,
+            "height": 34,
+            "fill": "none",
+            "stroke": "accent",
+            "strokeWidth": 4
+          }
+        ]
+      },
+      "counterBatterySpec": {
+        "enabled": true,
+        "locateTimeSec": 4.5
+      },
+      "isLongRangeArtillery": false
+    }
+  ]
+}
