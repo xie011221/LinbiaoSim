@@ -162,7 +162,7 @@ export const LobbyAndGamePage: React.FC<{
     ctx.save();
     ctx.scale(scale, scale);
 
-    ctx.fillStyle = '#1b261e';
+    ctx.fillStyle = '#faf9f5';
     ctx.fillRect(0, 0, map.widthMeters, map.heightMeters);
 
     for (const tr of map.terrains) {
@@ -173,8 +173,8 @@ export const LobbyAndGamePage: React.FC<{
       ctx.closePath();
       ctx.fillStyle =
         tr.type === 'forest'
-          ? 'rgba(22, 101, 52, 0.55)'
-          : 'rgba(120, 53, 15, 0.55)';
+          ? 'rgba(86, 140, 98, 0.25)'
+          : 'rgba(166, 138, 100, 0.25)';
       ctx.fill();
     }
 
@@ -183,7 +183,7 @@ export const LobbyAndGamePage: React.FC<{
       ctx.beginPath();
       ctx.moveTo(rv.points[0].x, rv.points[0].y);
       rv.points.slice(1).forEach((p) => ctx.lineTo(p.x, p.y));
-      ctx.strokeStyle = '#0369a1';
+      ctx.strokeStyle = '#93bbe6';
       ctx.lineWidth = rv.widthMeters;
       ctx.lineCap = 'round';
       ctx.stroke();
@@ -194,22 +194,22 @@ export const LobbyAndGamePage: React.FC<{
       ctx.beginPath();
       ctx.moveTo(rd.points[0].x, rd.points[0].y);
       rd.points.slice(1).forEach((p) => ctx.lineTo(p.x, p.y));
-      ctx.strokeStyle = '#64748b';
+      ctx.strokeStyle = '#cbd5e1';
       ctx.lineWidth = rd.widthMeters;
       ctx.lineCap = 'round';
       ctx.stroke();
     }
 
     // 部署区
-    ctx.fillStyle = 'rgba(239, 68, 68, 0.16)';
+    ctx.fillStyle = 'rgba(185, 28, 28, 0.08)';
     ctx.fillRect(
       map.redDeployZone.x,
       map.redDeployZone.y,
       map.redDeployZone.width,
       map.redDeployZone.height
     );
-    ctx.strokeStyle = '#ef4444';
-    ctx.lineWidth = 2 / scale;
+    ctx.strokeStyle = '#b91c1c';
+    ctx.lineWidth = 1.8 / scale;
     ctx.strokeRect(
       map.redDeployZone.x,
       map.redDeployZone.y,
@@ -217,14 +217,14 @@ export const LobbyAndGamePage: React.FC<{
       map.redDeployZone.height
     );
 
-    ctx.fillStyle = 'rgba(59, 130, 246, 0.16)';
+    ctx.fillStyle = 'rgba(29, 78, 216, 0.08)';
     ctx.fillRect(
       map.blueDeployZone.x,
       map.blueDeployZone.y,
       map.blueDeployZone.width,
       map.blueDeployZone.height
     );
-    ctx.strokeStyle = '#3b82f6';
+    ctx.strokeStyle = '#1d4ed8';
     ctx.strokeRect(
       map.blueDeployZone.x,
       map.blueDeployZone.y,
@@ -236,9 +236,9 @@ export const LobbyAndGamePage: React.FC<{
     for (const sp of map.strongpoints) {
       ctx.beginPath();
       ctx.arc(sp.position.x, sp.position.y, sp.radiusMeters, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(250, 204, 21, 0.32)';
+      ctx.fillStyle = 'rgba(29, 78, 216, 0.16)';
       ctx.fill();
-      ctx.strokeStyle = '#facc15';
+      ctx.strokeStyle = '#1e3a8a';
       ctx.stroke();
     }
 
@@ -258,10 +258,10 @@ export const LobbyAndGamePage: React.FC<{
           0,
           Math.PI * 2
         );
-        ctx.fillStyle = fac === 'red' ? '#ef4444' : '#3b82f6';
+        ctx.fillStyle = fac === 'red' ? '#b91c1c' : '#1d4ed8';
         ctx.fill();
-        ctx.strokeStyle = isSel ? '#facc15' : '#fff';
-        ctx.lineWidth = (isSel ? 3 : 1.5) / scale;
+        ctx.strokeStyle = isSel ? '#111827' : '#ffffff';
+        ctx.lineWidth = (isSel ? 3 : 1.8) / scale;
         ctx.stroke();
       }
     }
@@ -374,7 +374,7 @@ export const LobbyAndGamePage: React.FC<{
               rooms.map((r) => (
                 <div key={r.roomId} className="list-item" style={{ cursor: 'default' }}>
                   <div>
-                    <div style={{ fontWeight: 700, fontSize: 14 }}>
+                    <div className="font-serif" style={{ fontWeight: 700, fontSize: 15 }}>
                       {r.name}{' '}
                       <span className="tag tag-blue">{r.mapName}</span>{' '}
                       {r.sandboxDualControl && (
@@ -447,7 +447,9 @@ export const LobbyAndGamePage: React.FC<{
       <div className="editor-main">
         <div className="editor-toolbar">
           <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
-            <strong>房间：{room.name}</strong>
+            <strong className="font-serif" style={{ fontSize: 15 }}>
+              作战室：{room.name}
+            </strong>
             <span className="tag tag-muted">
               锁定属性版本 v{room.lockedAttributes.version}
             </span>
@@ -538,9 +540,14 @@ export const LobbyAndGamePage: React.FC<{
                   <div
                     key={fac}
                     style={{
-                      padding: 12,
-                      borderRadius: 6,
+                      padding: 14,
+                      borderRadius: 4,
                       border: `1px solid ${
+                        fac === 'red'
+                          ? 'var(--red-border)'
+                          : 'var(--blue-border)'
+                      }`,
+                      borderLeft: `4px solid ${
                         fac === 'red'
                           ? 'var(--red-faction)'
                           : 'var(--blue-faction)'
@@ -553,7 +560,17 @@ export const LobbyAndGamePage: React.FC<{
                     }}
                   >
                     <div>
-                      <div style={{ fontWeight: 700, fontSize: 14 }}>
+                      <div
+                        className="font-serif"
+                        style={{
+                          fontWeight: 700,
+                          fontSize: 15,
+                          color:
+                            fac === 'red'
+                              ? 'var(--red-faction)'
+                              : 'var(--blue-faction)',
+                        }}
+                      >
                         {fac === 'red' ? '红方（进攻方）' : '蓝方（防守方）'}
                       </div>
                       <div style={{ marginTop: 4 }}>
@@ -650,14 +667,17 @@ export const LobbyAndGamePage: React.FC<{
 
                 {hq && (
                   <div
+                    className="font-mono"
                     style={{
                       display: 'grid',
                       gridTemplateColumns: 'repeat(3, 1fr)',
-                      gap: 8,
-                      marginBottom: 12,
-                      padding: 10,
-                      borderRadius: 6,
-                      background: 'var(--bg-panel-alt)',
+                      gap: 10,
+                      marginBottom: 14,
+                      padding: 12,
+                      borderRadius: 4,
+                      border: '1px solid var(--border)',
+                      background: 'var(--bg-subtle)',
+                      fontSize: 12.5,
                     }}
                   >
                     <div>
@@ -772,8 +792,8 @@ export const LobbyAndGamePage: React.FC<{
                 <canvas
                   ref={deployPreviewRef}
                   style={{
-                    borderRadius: 6,
-                    border: '1px solid var(--border-bright)',
+                    borderRadius: 4,
+                    border: '1px solid var(--border-strong)',
                     cursor: selectedPlacementId ? 'crosshair' : 'pointer',
                     maxWidth: '100%',
                   }}
@@ -888,7 +908,16 @@ export const LobbyAndGamePage: React.FC<{
 
             <span>
               剩余时间：
-              <strong style={{ color: '#fde047', fontSize: 15 }}>
+              <strong
+                className="font-mono"
+                style={{
+                  color:
+                    gameView.remainingSec < 60
+                      ? 'var(--red-faction)'
+                      : 'var(--text-main)',
+                  fontSize: 15,
+                }}
+              >
                 {Math.floor(gameView.remainingSec / 60)}:
                 {String(Math.floor(gameView.remainingSec % 60)).padStart(2, '0')}
               </strong>
@@ -897,18 +926,19 @@ export const LobbyAndGamePage: React.FC<{
             <span>
               无线电带宽：
               <strong
+                className="font-mono"
                 style={{
                   color:
                     summary.usedBandwidthMbps > summary.effectiveMaxBandwidthMbps
-                      ? '#ef4444'
-                      : '#38bdf8',
+                      ? 'var(--red-faction)'
+                      : 'var(--primary)',
                 }}
               >
                 {summary.usedBandwidthMbps} / {summary.effectiveMaxBandwidthMbps}{' '}
                 Mbps
               </strong>
               {summary.effectiveMaxBandwidthMbps < summary.maxBandwidthMbps && (
-                <span style={{ color: '#f87171', fontSize: 11 }}>
+                <span style={{ color: 'var(--red-faction)', fontSize: 11.5 }}>
                   {' '}
                   (全频段压制 -{room.lockedMap.fullBandSuppressionBandwidthLossMbps})
                 </span>
@@ -917,7 +947,7 @@ export const LobbyAndGamePage: React.FC<{
 
             <span>
               动态后勤：
-              <strong>
+              <strong className="font-mono">
                 {summary.currentDynamicLogisticsLoad.toFixed(0)} /{' '}
                 {summary.dynamicLogisticsCapacity} (补给效率{' '}
                 {Math.round(summary.logisticsEfficiency * 100)}%)
@@ -1033,13 +1063,13 @@ export const LobbyAndGamePage: React.FC<{
             }}
           />
 
-          {/* 胜负结算弹层 */}
+          {/* 胜负结算公报弹层 */}
           {gameView.status === 'finished' && (
             <div
               style={{
                 position: 'absolute',
                 inset: 0,
-                background: 'rgba(6, 11, 17, 0.78)',
+                background: 'rgba(244, 245, 247, 0.84)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -1049,20 +1079,28 @@ export const LobbyAndGamePage: React.FC<{
               <div
                 className="card-section"
                 style={{
-                  width: 440,
+                  width: 450,
                   textAlign: 'center',
-                  borderColor: 'var(--accent)',
-                  padding: 24,
+                  borderColor: 'var(--border-strong)',
+                  borderTop: '4px solid var(--primary)',
+                  padding: '26px 24px',
+                  boxShadow: '0 10px 30px rgba(15, 23, 42, 0.14)',
                 }}
               >
                 <h2
+                  className="font-serif"
                   style={{
-                    margin: '0 0 8px 0',
+                    margin: '0 0 10px 0',
+                    fontSize: 22,
                     color:
-                      gameView.winner === 'red' ? '#f87171' : '#60a5fa',
+                      gameView.winner === 'red'
+                        ? 'var(--red-faction)'
+                        : 'var(--blue-faction)',
                   }}
                 >
-                  {gameView.winner === 'red' ? '红方（攻方）胜利！' : '蓝方（守方）胜利！'}
+                  {gameView.winner === 'red'
+                    ? '红方（攻方）胜利'
+                    : '蓝方（守方）胜利'}
                 </h2>
                 <p style={{ color: 'var(--text-main)', marginBottom: 18 }}>
                   {gameView.winReason}
@@ -1116,9 +1154,9 @@ export const LobbyAndGamePage: React.FC<{
         </div>
         <div
           style={{
-            padding: 12,
+            padding: 13,
             borderBottom: '1px solid var(--border)',
-            background: 'var(--bg-panel-alt)',
+            background: 'var(--bg-subtle)',
           }}
         >
           {selectedUnitIds.length === 0 ? (
@@ -1212,13 +1250,13 @@ export const LobbyAndGamePage: React.FC<{
                     <div
                       style={{
                         marginTop: 8,
-                        padding: 8,
+                        padding: 9,
                         borderRadius: 4,
-                        border: '1px solid var(--border-bright)',
-                        background: 'var(--bg-panel)',
+                        border: '1px solid var(--border-strong)',
+                        background: 'var(--bg-surface)',
                       }}
                     >
-                      <div style={{ fontWeight: 600, color: '#38bdf8' }}>
+                      <div style={{ fontWeight: 600, color: 'var(--primary)' }}>
                         电子干扰系统 (
                         {singleSelectedUnit.ew.state === 'active'
                           ? '干扰生效中'

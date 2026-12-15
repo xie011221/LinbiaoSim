@@ -155,18 +155,18 @@ export const MapEditorPage: React.FC<{
 
       ctx.save();
       ctx.scale(dpr, dpr);
-      ctx.fillStyle = '#090f15';
+      ctx.fillStyle = '#e5e3dc';
       ctx.fillRect(0, 0, w, h);
 
       ctx.translate(camera.offsetX, camera.offsetY);
       ctx.scale(camera.zoom, camera.zoom);
 
-      // 1. 平地底图
-      ctx.fillStyle = '#1f2b22';
+      // 1. 军用纸质地形图白底平地
+      ctx.fillStyle = '#faf9f5';
       ctx.fillRect(0, 0, currentMap.widthMeters, currentMap.heightMeters);
 
       // 百米战术坐标网格
-      ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+      ctx.strokeStyle = 'rgba(30, 41, 59, 0.075)';
       ctx.lineWidth = 1 / camera.zoom;
       for (let gx = 0; gx <= currentMap.widthMeters; gx += 200) {
         ctx.beginPath();
@@ -192,16 +192,16 @@ export const MapEditorPage: React.FC<{
         ctx.closePath();
         ctx.fillStyle =
           area.type === 'forest'
-            ? 'rgba(22, 101, 52, 0.55)'
-            : 'rgba(113, 63, 18, 0.55)';
+            ? 'rgba(86, 140, 98, 0.24)'
+            : 'rgba(166, 138, 100, 0.24)';
         ctx.fill();
         const isSel =
           selectedEntity?.kind === 'terrain' && selectedEntity.id === area.id;
         ctx.strokeStyle = isSel
-          ? '#38bdf8'
+          ? '#243447'
           : area.type === 'forest'
-          ? '#22c55e'
-          : '#d97706';
+          ? '#2e5e3a'
+          : '#7a5e3a';
         ctx.lineWidth = (isSel ? 3 : 1.5) / camera.zoom;
         ctx.stroke();
       }
@@ -217,7 +217,10 @@ export const MapEditorPage: React.FC<{
         }
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
-        ctx.strokeStyle = '#0369a1';
+        ctx.strokeStyle = '#6b9bd2';
+        ctx.lineWidth = river.widthMeters + 4 / camera.zoom;
+        ctx.stroke();
+        ctx.strokeStyle = '#a5c8ed';
         ctx.lineWidth = river.widthMeters;
         ctx.stroke();
 
@@ -225,7 +228,7 @@ export const MapEditorPage: React.FC<{
           selectedEntity?.kind === 'river' &&
           selectedEntity.id === river.id
         ) {
-          ctx.strokeStyle = '#38bdf8';
+          ctx.strokeStyle = '#243447';
           ctx.lineWidth = 3 / camera.zoom;
           ctx.stroke();
         }
@@ -243,20 +246,23 @@ export const MapEditorPage: React.FC<{
         }
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
-        ctx.strokeStyle = '#64748b';
+        ctx.strokeStyle = '#7b8794';
+        ctx.lineWidth = road.widthMeters + 3 / camera.zoom;
+        ctx.stroke();
+        ctx.strokeStyle = '#d9dee4';
         ctx.lineWidth = road.widthMeters;
         ctx.stroke();
 
         // 公路中心虚线
-        ctx.setLineDash([24, 18]);
-        ctx.strokeStyle = '#e2e8f0';
-        ctx.lineWidth = Math.max(2, 2 / camera.zoom);
+        ctx.setLineDash([20, 18]);
+        ctx.strokeStyle = '#52606d';
+        ctx.lineWidth = Math.max(1.5, 1.6 / camera.zoom);
         ctx.stroke();
         ctx.setLineDash([]);
 
         if (selectedEntity?.kind === 'road' && selectedEntity.id === road.id) {
-          ctx.strokeStyle = '#38bdf8';
-          ctx.lineWidth = 4 / camera.zoom;
+          ctx.strokeStyle = '#243447';
+          ctx.lineWidth = 3.5 / camera.zoom;
           ctx.stroke();
         }
         ctx.restore();
@@ -268,28 +274,29 @@ export const MapEditorPage: React.FC<{
         color: string,
         label: string
       ) => {
+        const isRed = label.includes('红');
         ctx.save();
         ctx.fillStyle = color;
         ctx.fillRect(z.x, z.y, z.width, z.height);
         ctx.setLineDash([16, 10]);
-        ctx.strokeStyle = label.includes('红') ? '#ef4444' : '#3b82f6';
-        ctx.lineWidth = 2 / camera.zoom;
+        ctx.strokeStyle = isRed ? '#b91c1c' : '#1d4ed8';
+        ctx.lineWidth = 1.8 / camera.zoom;
         ctx.strokeRect(z.x, z.y, z.width, z.height);
         ctx.setLineDash([]);
-        ctx.fillStyle = '#fff';
-        ctx.font = `bold ${Math.round(14 / camera.zoom)}px sans-serif`;
+        ctx.fillStyle = isRed ? '#991b1b' : '#1e3a8a';
+        ctx.font = `bold ${Math.round(13.5 / camera.zoom)}px Georgia, SimSun, serif`;
         ctx.fillText(label, z.x + 12, z.y + 24 / camera.zoom);
         ctx.restore();
       };
       drawZone(
         currentMap.redDeployZone,
-        'rgba(239, 68, 68, 0.12)',
-        '红方(攻方)部署区'
+        'rgba(185, 28, 28, 0.06)',
+        '红方（攻方）部署区'
       );
       drawZone(
         currentMap.blueDeployZone,
-        'rgba(59, 130, 246, 0.12)',
-        '蓝方(守方)部署区'
+        'rgba(29, 78, 216, 0.06)',
+        '蓝方（守方）部署区'
       );
 
       // 6. 永久工事
@@ -307,17 +314,17 @@ export const MapEditorPage: React.FC<{
         );
         ctx.fillStyle =
           fort.initialFaction === 'red'
-            ? 'rgba(239, 68, 68, 0.25)'
+            ? 'rgba(185, 28, 28, 0.14)'
             : fort.initialFaction === 'blue'
-            ? 'rgba(59, 130, 246, 0.25)'
-            : 'rgba(148, 163, 184, 0.25)';
+            ? 'rgba(29, 78, 216, 0.14)'
+            : 'rgba(100, 116, 139, 0.14)';
         ctx.fill();
-        ctx.strokeStyle = isSel ? '#38bdf8' : '#cbd5e1';
+        ctx.strokeStyle = isSel ? '#243447' : '#475569';
         ctx.lineWidth = (isSel ? 3.5 : 2) / camera.zoom;
         ctx.stroke();
 
-        ctx.fillStyle = '#f8fafc';
-        ctx.font = `${Math.round(12 / camera.zoom)}px sans-serif`;
+        ctx.fillStyle = '#1f2937';
+        ctx.font = `600 ${Math.round(12 / camera.zoom)}px Georgia, SimSun, serif`;
         ctx.fillText(
           `[工事] ${fort.name}`,
           fort.position.x - fort.radiusMeters,
@@ -331,14 +338,14 @@ export const MapEditorPage: React.FC<{
           selectedEntity?.kind === 'strongpoint' && selectedEntity.id === sp.id;
         ctx.beginPath();
         ctx.arc(sp.position.x, sp.position.y, sp.radiusMeters, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(37, 99, 235, 0.35)';
+        ctx.fillStyle = 'rgba(29, 78, 216, 0.16)';
         ctx.fill();
-        ctx.strokeStyle = isSel ? '#facc15' : '#60a5fa';
+        ctx.strokeStyle = isSel ? '#b91c1c' : '#1e3a8a';
         ctx.lineWidth = (isSel ? 4 : 3) / camera.zoom;
         ctx.stroke();
 
-        ctx.fillStyle = '#fde047';
-        ctx.font = `bold ${Math.round(13 / camera.zoom)}px sans-serif`;
+        ctx.fillStyle = '#1e3a8a';
+        ctx.font = `bold ${Math.round(13 / camera.zoom)}px Georgia, SimSun, serif`;
         ctx.fillText(
           `★ ${sp.name} (HP:${sp.maxHp})`,
           sp.position.x - sp.radiusMeters,
@@ -353,18 +360,18 @@ export const MapEditorPage: React.FC<{
         for (let i = 1; i < draftPoints.length; i++) {
           ctx.lineTo(draftPoints[i].x, draftPoints[i].y);
         }
-        ctx.strokeStyle = '#38bdf8';
+        ctx.strokeStyle = '#243447';
         ctx.lineWidth =
           tool === 'road' || tool === 'river'
             ? newWidthMeters
-            : 3 / camera.zoom;
-        ctx.globalAlpha = 0.6;
+            : 2.5 / camera.zoom;
+        ctx.globalAlpha = 0.55;
         ctx.stroke();
         ctx.globalAlpha = 1;
         for (const pt of draftPoints) {
           ctx.beginPath();
-          ctx.arc(pt.x, pt.y, 6 / camera.zoom, 0, Math.PI * 2);
-          ctx.fillStyle = '#facc15';
+          ctx.arc(pt.x, pt.y, 5.5 / camera.zoom, 0, Math.PI * 2);
+          ctx.fillStyle = '#b91c1c';
           ctx.fill();
         }
       }
@@ -372,8 +379,8 @@ export const MapEditorPage: React.FC<{
       // 9. 最短时间寻路测试预览线
       if (pathTestStart) {
         ctx.beginPath();
-        ctx.arc(pathTestStart.x, pathTestStart.y, 9 / camera.zoom, 0, Math.PI * 2);
-        ctx.fillStyle = '#22c55e';
+        ctx.arc(pathTestStart.x, pathTestStart.y, 8 / camera.zoom, 0, Math.PI * 2);
+        ctx.fillStyle = '#1f6f43';
         ctx.fill();
       }
       if (pathTestStart && pathTestPreview.length > 0) {
@@ -382,13 +389,13 @@ export const MapEditorPage: React.FC<{
         for (const p of pathTestPreview) {
           ctx.lineTo(p.x, p.y);
         }
-        ctx.strokeStyle = '#4ade80';
-        ctx.lineWidth = 3.5 / camera.zoom;
+        ctx.strokeStyle = '#1f6f43';
+        ctx.lineWidth = 3 / camera.zoom;
         ctx.stroke();
       }
 
       // 地图外框
-      ctx.strokeStyle = '#475569';
+      ctx.strokeStyle = '#374151';
       ctx.lineWidth = 2 / camera.zoom;
       ctx.strokeRect(0, 0, currentMap.widthMeters, currentMap.heightMeters);
 
@@ -510,7 +517,7 @@ export const MapEditorPage: React.FC<{
             + 新建地图
           </button>
 
-          <span style={{ color: 'var(--border-bright)' }}>|</span>
+          <span style={{ color: 'var(--border-strong)' }}>|</span>
 
           {(
             [
@@ -774,7 +781,7 @@ export const MapEditorPage: React.FC<{
             <div className="hud-pill" style={{ fontSize: 12 }}>
               <span>滚轮缩放 · 右键拖拽平移</span>
               {tool === 'path_test' && (
-                <span style={{ color: '#4ade80' }}>
+                <span style={{ color: 'var(--green-ok)', fontWeight: 600 }}>
                   点击起点再点击目标点预览最短时间自动吸附公路路径（双击重置）
                 </span>
               )}
@@ -782,7 +789,7 @@ export const MapEditorPage: React.FC<{
                 tool === 'river' ||
                 tool === 'forest' ||
                 tool === 'swamp') && (
-                <span style={{ color: '#38bdf8' }}>
+                <span style={{ color: 'var(--primary)', fontWeight: 600 }}>
                   左键依次点击节点，双击或点击顶部“完成当前绘制”闭合提交
                 </span>
               )}
@@ -799,7 +806,7 @@ export const MapEditorPage: React.FC<{
             {selectedEntity && (
               <div
                 className="card-section"
-                style={{ borderColor: 'var(--accent)', padding: 10 }}
+                style={{ borderColor: 'var(--primary)', padding: 12 }}
               >
                 <div className="card-title" style={{ fontSize: 13 }}>
                   <span>当前选中地图元素</span>
@@ -1134,14 +1141,7 @@ export const MapEditorPage: React.FC<{
                 />
               </div>
 
-              <div
-                style={{
-                  borderTop: '1px solid var(--border)',
-                  paddingTop: 8,
-                  fontWeight: 700,
-                  color: 'var(--accent)',
-                }}
-              >
+              <div className="section-subhead">
                 移动速度系数（决定最小时间寻路权重）
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
@@ -1242,14 +1242,7 @@ export const MapEditorPage: React.FC<{
                 </div>
               </div>
 
-              <div
-                style={{
-                  borderTop: '1px solid var(--border)',
-                  paddingTop: 8,
-                  fontWeight: 700,
-                  color: 'var(--accent)',
-                }}
-              >
+              <div className="section-subhead">
                 通信重连与全频段电子压制参数
               </div>
 

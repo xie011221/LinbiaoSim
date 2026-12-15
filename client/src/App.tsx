@@ -73,8 +73,9 @@ export const App: React.FC = () => {
     <div className="app-shell">
       <header className="top-navbar">
         <div className="brand-title">
-          <span>林彪模拟器</span>
-          <span className="brand-badge">RTS 原型 v0.1</span>
+          <span className="brand-name">林彪模拟器</span>
+          <span className="brand-subtitle">战术参谋推演与编辑系统</span>
+          <span className="brand-badge">v0.1</span>
         </div>
 
         <nav className="nav-links">

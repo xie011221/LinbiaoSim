@@ -257,10 +257,17 @@ export const ReplayPage: React.FC<{
                 style={{ flexDirection: 'column', alignItems: 'stretch' }}
                 onClick={() => loadServerReplay(item.matchId)}
               >
-                <div style={{ fontWeight: 600 }}>{item.mapName}</div>
-                <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>
-                  <span style={{ color: '#fca5a5' }}>{item.redPlayerName}</span> vs{' '}
-                  <span style={{ color: '#93c5fd' }}>{item.bluePlayerName}</span>
+                <div className="font-serif" style={{ fontWeight: 700 }}>
+                  {item.mapName}
+                </div>
+                <div style={{ fontSize: 12, color: 'var(--text-secondary)' }}>
+                  <span style={{ color: 'var(--red-faction)', fontWeight: 600 }}>
+                    {item.redPlayerName}
+                  </span>{' '}
+                  vs{' '}
+                  <span style={{ color: 'var(--blue-faction)', fontWeight: 600 }}>
+                    {item.bluePlayerName}
+                  </span>
                 </div>
                 <div
                   style={{
@@ -308,9 +315,11 @@ export const ReplayPage: React.FC<{
           <>
             <div className="editor-toolbar" style={{ flexDirection: 'column', alignItems: 'stretch', gap: 8 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
-                <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-                  <strong>{loadedReplay.title}</strong>
-                  <span className="tag tag-muted">
+                <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
+                  <strong className="font-serif" style={{ fontSize: 15 }}>
+                    {loadedReplay.title}
+                  </strong>
+                  <span className="tag tag-muted font-mono">
                     关键快照 {loadedReplay.snapshots.length} · 操作帧{' '}
                     {loadedReplay.frameCommands.length}
                   </span>
@@ -460,11 +469,13 @@ export const ReplayPage: React.FC<{
                 <div className="panel-body" style={{ fontSize: 12 }}>
                   {perspective !== 'god' && (
                     <div
+                      className="font-mono"
                       style={{
                         marginBottom: 10,
-                        padding: 8,
-                        borderRadius: 5,
-                        background: 'var(--bg-panel-alt)',
+                        padding: 9,
+                        borderRadius: 4,
+                        border: '1px solid var(--border)',
+                        background: 'var(--bg-subtle)',
                       }}
                     >
                       <div>
@@ -500,8 +511,8 @@ export const ReplayPage: React.FC<{
                               style={{
                                 color:
                                   item.faction === 'red'
-                                    ? '#fca5a5'
-                                    : '#93c5fd',
+                                    ? 'var(--red-faction)'
+                                    : 'var(--blue-faction)',
                               }}
                             >
                               [{item.faction === 'red' ? '红' : '蓝'}]

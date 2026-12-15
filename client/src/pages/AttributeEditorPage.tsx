@@ -63,11 +63,11 @@ const IconPreviewCanvas: React.FC<{
 
     ctx.save();
     ctx.scale(dpr, dpr);
-    ctx.fillStyle = '#0b1219';
+    ctx.fillStyle = '#faf9f5';
     ctx.fillRect(0, 0, size, size);
 
-    // 辅助参考网格
-    ctx.strokeStyle = 'rgba(143, 163, 184, 0.14)';
+    // 纸面辅助参考坐标网格
+    ctx.strokeStyle = 'rgba(30, 41, 59, 0.09)';
     ctx.lineWidth = 1;
     for (let g = 25; g < 100; g += 25) {
       const p = (g / 100) * size;
@@ -89,8 +89,8 @@ const IconPreviewCanvas: React.FC<{
       style={{
         width: size,
         height: size,
-        borderRadius: 6,
-        border: '1px solid var(--border-bright)',
+        borderRadius: 4,
+        border: '1px solid var(--border-strong)',
         cursor: interactiveShapeId && onDragShape ? 'move' : 'default',
       }}
       onMouseDown={(e) => {
@@ -356,8 +356,11 @@ export const AttributeEditorPage: React.FC<{
                 >
                   <div>
                     <div style={{ fontWeight: 600 }}>{u.name}</div>
-                    <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>
-                      编制 {u.organizationCost} · 带宽 {u.communicationBandwidthMbps}Mbps · 速度{' '}
+                    <div
+                      className="font-mono"
+                      style={{ fontSize: 11, color: 'var(--text-muted)' }}
+                    >
+                      编制 {u.organizationCost} · 带宽 {u.communicationBandwidthMbps}Mbps ·{' '}
                       {u.moveSpeedMps}m/s
                     </div>
                   </div>

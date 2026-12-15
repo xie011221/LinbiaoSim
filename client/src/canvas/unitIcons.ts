@@ -9,32 +9,31 @@ export interface FactionPalette {
 }
 
 /**
- * 敌我颜色区分方案：
- * - 支持按阵营固有颜色（红方攻方 / 蓝方守方）或按观察者“友军 vs 敌军”高亮区分
+ * 严肃军标敌我配色方案（适配白底纸面地形图）：
+ * - 红方（攻方）采用沉稳军标朱红，蓝方（守方）采用军标靛蓝，无荧光色
  */
 export function getUnitColorPalette(
   unitFaction: Faction,
   viewerPerspective: Faction | 'god' = 'god'
 ): FactionPalette {
-  // 红方攻方采用绯红系，蓝方守方采用湛蓝系；若是敌我视角，敌方边缘与高亮加强警示感
   const isEnemy =
     viewerPerspective !== 'god' && viewerPerspective !== unitFaction;
 
   if (unitFaction === 'red') {
     return {
-      faction: isEnemy ? '#dc2626' : '#ef4444',
-      factionLight: '#fca5a5',
-      accent: '#facc15',
-      white: '#f8fafc',
-      dark: '#0f172a',
+      faction: isEnemy ? '#991b1b' : '#b91c1c',
+      factionLight: '#fecaca',
+      accent: '#b45309',
+      white: '#ffffff',
+      dark: '#1f2937',
     };
   }
   return {
-    faction: isEnemy ? '#2563eb' : '#3b82f6',
-    factionLight: '#93c5fd',
-    accent: '#38bdf8',
-    white: '#f8fafc',
-    dark: '#0f172a',
+    faction: isEnemy ? '#1e3a8a' : '#1d4ed8',
+    factionLight: '#bfdbfe',
+    accent: '#334155',
+    white: '#ffffff',
+    dark: '#1f2937',
   };
 }
 
@@ -54,6 +53,12 @@ export function drawUnitIconDirect(
   ctx.scale(scale, scale);
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
+
+  // 在白底/浅色地形图上提供极细微的墨色边缘衬托，确保白色描边兵牌清晰分明
+  ctx.shadowColor = 'rgba(15, 23, 42, 0.35)';
+  ctx.shadowBlur = 2.5;
+  ctx.shadowOffsetX = 0;
+  ctx.shadowOffsetY = 0.8;
 
   for (const shape of icon.shapes) {
     drawSinglePrimitive(ctx, shape, palette);
@@ -125,6 +130,8 @@ function drawSinglePrimitive(
     ctx.fill();
   }
   if (strokeStyle && s.strokeWidth > 0) {
+    // 内部细节图元绘制描边时关闭额外投影避免浑浊
+    ctx.shadowColor = 'transparent';
     ctx.strokeStyle = strokeStyle;
     ctx.lineWidth = s.strokeWidth;
     ctx.stroke();
@@ -152,7 +159,7 @@ export function drawCachedUnitIcon(
 ): void {
   const dpr = Math.min(2, window.devicePixelRatio || 1);
   const pixelSize = Math.max(16, Math.round(sizePx * dpr));
-  const key = `${cacheKeyPrefix}_${unitFaction}_${viewerPerspective}_${pixelSize}`;
+  const key = `paper_${cacheKeyPrefix}_${unitFaction}_${viewerPerspective}_${pixelSize}`;
 
   let sprite = spriteCache.get(key);
   if (!sprite) {

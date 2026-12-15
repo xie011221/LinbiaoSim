@@ -35,6 +35,29 @@ const COMMS_BADGE_TEXT: Record<string, string> = {
   manual_reconnecting: '呼叫中',
 };
 
+const CANVAS_SANS =
+  "'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif";
+const CANVAS_SERIF =
+  "'Georgia', 'Source Han Serif SC', 'Songti SC', 'SimSun', serif";
+
+function drawHaloText(
+  ctx: CanvasRenderingContext2D,
+  text: string,
+  x: number,
+  y: number,
+  fillColor: string,
+  haloWidthPx: number
+): void {
+  ctx.save();
+  ctx.lineJoin = 'round';
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.92)';
+  ctx.lineWidth = haloWidthPx;
+  ctx.strokeText(text, x, y);
+  ctx.fillStyle = fillColor;
+  ctx.fillText(text, x, y);
+  ctx.restore();
+}
+
 export const TacticalCanvas: React.FC<TacticalCanvasProps> = ({
   attributes,
   map,
@@ -71,7 +94,6 @@ export const TacticalCanvas: React.FC<TacticalCanvasProps> = ({
   } | null>(null);
   const [hoverWorld, setHoverWorld] = useState<Vec2 | null>(null);
 
-  // 初始自适应地图缩放
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
@@ -126,7 +148,8 @@ export const TacticalCanvas: React.FC<TacticalCanvasProps> = ({
     for (const u of attributes.units) unitTplMap.set(u.id, u);
 
     const draw = () => {
-      const dpr = quality === 'high' ? Math.min(2, window.devicePixelRatio || 1) : 1;
+      const dpr =
+        quality === 'high' ? Math.min(2, window.devicePixelRatio || 1) : 1;
       const cw = container.clientWidth;
       const ch = container.clientHeight;
       if (
@@ -141,19 +164,20 @@ export const TacticalCanvas: React.FC<TacticalCanvasProps> = ({
 
       ctx.save();
       ctx.scale(dpr, dpr);
-      ctx.fillStyle = '#070c11';
+      // 绘图桌浅暖灰衬底
+      ctx.fillStyle = '#e5e3dc';
       ctx.fillRect(0, 0, cw, ch);
 
       ctx.save();
       ctx.translate(camera.offsetX, camera.offsetY);
       ctx.scale(camera.zoom, camera.zoom);
 
-      // 1. 战场平地底图
-      ctx.fillStyle = '#1b261e';
+      // 1. 军用纸质地形图白底平地
+      ctx.fillStyle = '#faf9f5';
       ctx.fillRect(0, 0, map.widthMeters, map.heightMeters);
 
       if (quality === 'high') {
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.045)';
+        ctx.strokeStyle = 'rgba(30, 41, 59, 0.075)';
         ctx.lineWidth = 1 / camera.zoom;
         for (let x = 0; x <= map.widthMeters; x += 200) {
           ctx.beginPath();
@@ -169,7 +193,7 @@ export const TacticalCanvas: React.FC<TacticalCanvasProps> = ({
         }
       }
 
-      // 2. 森林与沼泽区域
+      // 2. 森林与沼泽区域（素雅地形图着色）
       for (const area of map.terrains) {
         if (area.points.length < 3) continue;
         ctx.beginPath();
@@ -180,18 +204,18 @@ export const TacticalCanvas: React.FC<TacticalCanvasProps> = ({
         ctx.closePath();
         ctx.fillStyle =
           area.type === 'forest'
-            ? 'rgba(20, 83, 45, 0.62)'
-            : 'rgba(120, 53, 15, 0.52)';
+            ? 'rgba(86, 140, 98, 0.24)'
+            : 'rgba(166, 138, 100, 0.24)';
         ctx.fill();
         ctx.strokeStyle =
           area.type === 'forest'
-            ? 'rgba(74, 222, 128, 0.3)'
-            : 'rgba(251, 191, 36, 0.28)';
-        ctx.lineWidth = 1.5 / camera.zoom;
+            ? 'rgba(46, 94, 58, 0.5)'
+            : 'rgba(122, 94, 58, 0.5)';
+        ctx.lineWidth = 1.4 / camera.zoom;
         ctx.stroke();
       }
 
-      // 3. 不可通过河流
+      // 3. 不可通过河流（制图水系浅钢蓝）
       for (const rv of map.rivers) {
         if (rv.points.length < 2) continue;
         ctx.save();
@@ -202,13 +226,16 @@ export const TacticalCanvas: React.FC<TacticalCanvasProps> = ({
         }
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
-        ctx.strokeStyle = '#075985';
+        ctx.strokeStyle = '#6b9bd2';
+        ctx.lineWidth = rv.widthMeters + 4 / camera.zoom;
+        ctx.stroke();
+        ctx.strokeStyle = '#a5c8ed';
         ctx.lineWidth = rv.widthMeters;
         ctx.stroke();
         ctx.restore();
       }
 
-      // 4. 公路与桥梁
+      // 4. 公路与桥梁（路缘边线 + 浅灰路面 + 中心虚线）
       for (const rd of map.roads) {
         if (rd.points.length < 2) continue;
         ctx.save();
@@ -219,21 +246,25 @@ export const TacticalCanvas: React.FC<TacticalCanvasProps> = ({
         }
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
-        ctx.strokeStyle = '#475569';
+        ctx.strokeStyle = '#7b8794';
+        ctx.lineWidth = rd.widthMeters + 3 / camera.zoom;
+        ctx.stroke();
+
+        ctx.strokeStyle = '#d9dee4';
         ctx.lineWidth = rd.widthMeters;
         ctx.stroke();
 
         if (quality === 'high') {
-          ctx.setLineDash([22, 18]);
-          ctx.strokeStyle = 'rgba(226, 232, 240, 0.55)';
-          ctx.lineWidth = 2 / camera.zoom;
+          ctx.setLineDash([20, 18]);
+          ctx.strokeStyle = '#52606d';
+          ctx.lineWidth = 1.6 / camera.zoom;
           ctx.stroke();
           ctx.setLineDash([]);
         }
         ctx.restore();
       }
 
-      // 5. 永久工事（支持占领进度与摧毁显示）
+      // 5. 永久工事（有衬线地名标注 + 清晰占领进度环）
       for (const fort of view.fortifications) {
         ctx.save();
         ctx.beginPath();
@@ -245,32 +276,34 @@ export const TacticalCanvas: React.FC<TacticalCanvasProps> = ({
           Math.PI * 2
         );
         if (fort.destroyed) {
-          ctx.fillStyle = 'rgba(30, 41, 59, 0.45)';
-          ctx.strokeStyle = '#475569';
-        } else if (fort.faction === 'red') {
-          ctx.fillStyle = 'rgba(239, 68, 68, 0.22)';
-          ctx.strokeStyle = '#ef4444';
-        } else if (fort.faction === 'blue') {
-          ctx.fillStyle = 'rgba(59, 130, 246, 0.22)';
-          ctx.strokeStyle = '#3b82f6';
-        } else {
-          ctx.fillStyle = 'rgba(148, 163, 184, 0.18)';
+          ctx.fillStyle = 'rgba(100, 116, 139, 0.14)';
           ctx.strokeStyle = '#94a3b8';
+        } else if (fort.faction === 'red') {
+          ctx.fillStyle = 'rgba(185, 28, 28, 0.12)';
+          ctx.strokeStyle = '#b91c1c';
+        } else if (fort.faction === 'blue') {
+          ctx.fillStyle = 'rgba(29, 78, 216, 0.12)';
+          ctx.strokeStyle = '#1d4ed8';
+        } else {
+          ctx.fillStyle = 'rgba(71, 85, 105, 0.1)';
+          ctx.strokeStyle = '#475569';
         }
         ctx.fill();
-        ctx.lineWidth = 2.5 / camera.zoom;
+        ctx.lineWidth = 2.2 / camera.zoom;
         ctx.stroke();
 
-        const fontSize = Math.max(10, Math.round(11 / camera.zoom));
-        ctx.font = `${fontSize}px sans-serif`;
-        ctx.fillStyle = fort.destroyed ? '#64748b' : '#e2e8f0';
+        const fontSize = Math.max(10, Math.round(11.5 / camera.zoom));
+        ctx.font = `600 ${fontSize}px ${CANVAS_SERIF}`;
         const statusText = fort.destroyed
-          ? `${fort.name} [已摧毁]`
+          ? `${fort.name} [已毁]`
           : `${fort.name} (${Math.ceil(fort.hp)}/${fort.maxHp})`;
-        ctx.fillText(
+        drawHaloText(
+          ctx,
           statusText,
           fort.position.x - fort.radiusMeters,
-          fort.position.y - fort.radiusMeters - 6 / camera.zoom
+          fort.position.y - fort.radiusMeters - 6 / camera.zoom,
+          fort.destroyed ? '#64748b' : '#1f2937',
+          3 / camera.zoom
         );
 
         if (!fort.destroyed && fort.capturingFaction && fort.captureProgressSec > 0) {
@@ -284,40 +317,42 @@ export const TacticalCanvas: React.FC<TacticalCanvasProps> = ({
             -Math.PI / 2 + Math.PI * 2 * pct
           );
           ctx.strokeStyle =
-            fort.capturingFaction === 'red' ? '#f87171' : '#60a5fa';
-          ctx.lineWidth = 4 / camera.zoom;
+            fort.capturingFaction === 'red' ? '#b91c1c' : '#1d4ed8';
+          ctx.lineWidth = 3.5 / camera.zoom;
           ctx.stroke();
         }
         ctx.restore();
       }
 
-      // 6. 战略据点（守方）
+      // 6. 战略据点（守方核心地标：有衬线庄重标注）
       for (const sp of view.strongpoints) {
         ctx.save();
         ctx.beginPath();
         ctx.arc(sp.position.x, sp.position.y, sp.radiusMeters, 0, Math.PI * 2);
         ctx.fillStyle = sp.destroyed
-          ? 'rgba(51, 65, 85, 0.4)'
-          : 'rgba(37, 99, 235, 0.32)';
+          ? 'rgba(100, 116, 139, 0.16)'
+          : 'rgba(29, 78, 216, 0.15)';
         ctx.fill();
-        ctx.strokeStyle = sp.destroyed ? '#64748b' : '#facc15';
-        ctx.lineWidth = 3.5 / camera.zoom;
+        ctx.strokeStyle = sp.destroyed ? '#64748b' : '#1e3a8a';
+        ctx.lineWidth = 3 / camera.zoom;
         ctx.stroke();
 
         const fs = Math.max(11, Math.round(13 / camera.zoom));
-        ctx.font = `bold ${fs}px sans-serif`;
-        ctx.fillStyle = sp.destroyed ? '#94a3b8' : '#fde047';
-        ctx.fillText(
+        ctx.font = `bold ${fs}px ${CANVAS_SERIF}`;
+        drawHaloText(
+          ctx,
           sp.destroyed
             ? `★ ${sp.name} [已摧毁]`
             : `★ ${sp.name} [${Math.ceil(sp.hp)}/${sp.maxHp}]`,
           sp.position.x - sp.radiusMeters,
-          sp.position.y - sp.radiusMeters - 10 / camera.zoom
+          sp.position.y - sp.radiusMeters - 10 / camera.zoom,
+          sp.destroyed ? '#64748b' : '#1e3a8a',
+          3.5 / camera.zoom
         );
         ctx.restore();
       }
 
-      // 7. 电子干扰扇形区（己方可见单位 + 已侦测敌方单位）
+      // 7. 电子干扰扇形区（克制素雅阴影扇区，无荧光）
       const drawEwSector = (
         origin: Vec2,
         dirRad: number,
@@ -333,18 +368,18 @@ export const TacticalCanvas: React.FC<TacticalCanvasProps> = ({
         ctx.arc(origin.x, origin.y, radius, dirRad - half, dirRad + half);
         ctx.closePath();
         ctx.fillStyle = warmingUp
-          ? 'rgba(250, 204, 21, 0.09)'
+          ? 'rgba(180, 83, 9, 0.08)'
           : faction === 'red'
-          ? 'rgba(244, 63, 94, 0.16)'
-          : 'rgba(56, 189, 248, 0.16)';
+          ? 'rgba(185, 28, 28, 0.1)'
+          : 'rgba(29, 78, 216, 0.1)';
         ctx.fill();
-        ctx.setLineDash(warmingUp ? [12, 10] : []);
+        ctx.setLineDash(warmingUp ? [12, 10] : [18, 8]);
         ctx.strokeStyle = warmingUp
-          ? '#facc15'
+          ? '#b45309'
           : faction === 'red'
-          ? 'rgba(251, 113, 133, 0.7)'
-          : 'rgba(56, 189, 248, 0.7)';
-        ctx.lineWidth = 2 / camera.zoom;
+          ? 'rgba(153, 27, 27, 0.65)'
+          : 'rgba(30, 64, 175, 0.65)';
+        ctx.lineWidth = 1.8 / camera.zoom;
         ctx.stroke();
         ctx.restore();
       };
@@ -374,12 +409,11 @@ export const TacticalCanvas: React.FC<TacticalCanvasProps> = ({
         }
       }
 
-      // 8. 选中单位的移动路径与武器射程圈
+      // 8. 选中单位的机动路线与武器射程标尺圈
       for (const u of view.visibleOwnUnits) {
         if (!selectedUnitIds.includes(u.id)) continue;
         const tpl = unitTplMap.get(u.templateId);
 
-        // 移动路径虚线
         if (
           (u.order.type === 'move' || u.order.type === 'attack_unit') &&
           u.order.path.length > 0
@@ -390,8 +424,8 @@ export const TacticalCanvas: React.FC<TacticalCanvasProps> = ({
           for (const pt of u.order.path) {
             ctx.lineTo(pt.x, pt.y);
           }
-          ctx.setLineDash([16, 12]);
-          ctx.strokeStyle = '#4ade80';
+          ctx.setLineDash([14, 10]);
+          ctx.strokeStyle = '#1f6f43';
           ctx.lineWidth = 2.2 / camera.zoom;
           ctx.stroke();
           ctx.restore();
@@ -400,14 +434,13 @@ export const TacticalCanvas: React.FC<TacticalCanvasProps> = ({
           ctx.beginPath();
           ctx.moveTo(u.position.x, u.position.y);
           ctx.lineTo(u.order.target.x, u.order.target.y);
-          ctx.setLineDash([14, 10]);
-          ctx.strokeStyle = '#fb923c';
+          ctx.setLineDash([12, 9]);
+          ctx.strokeStyle = '#b45309';
           ctx.lineWidth = 2 / camera.zoom;
           ctx.stroke();
           ctx.restore();
         }
 
-        // 最大武器射程辅助圈
         if (tpl && tpl.weaponIds.length > 0) {
           let maxRange = 0;
           for (const wid of tpl.weaponIds) {
@@ -419,15 +452,15 @@ export const TacticalCanvas: React.FC<TacticalCanvasProps> = ({
             ctx.beginPath();
             ctx.arc(u.position.x, u.position.y, maxRange, 0, Math.PI * 2);
             ctx.setLineDash([10, 10]);
-            ctx.strokeStyle = 'rgba(250, 204, 21, 0.32)';
-            ctx.lineWidth = 1.4 / camera.zoom;
+            ctx.strokeStyle = 'rgba(51, 65, 85, 0.35)';
+            ctx.lineWidth = 1.3 / camera.zoom;
             ctx.stroke();
             ctx.restore();
           }
         }
       }
 
-      // 9. 绘制己方可见单位（或上帝视角下所有存活单位）
+      // 9. 绘制己方可见单位（或上帝视角全部存活单位）
       const iconWorldSize = Math.max(26 / camera.zoom, 42);
 
       for (const u of view.visibleOwnUnits) {
@@ -444,7 +477,7 @@ export const TacticalCanvas: React.FC<TacticalCanvasProps> = ({
             0,
             Math.PI * 2
           );
-          ctx.strokeStyle = '#4ade80';
+          ctx.strokeStyle = '#1f6f43';
           ctx.lineWidth = 2.5 / camera.zoom;
           ctx.stroke();
         }
@@ -460,31 +493,35 @@ export const TacticalCanvas: React.FC<TacticalCanvasProps> = ({
           view.perspective
         );
 
-        // 血条
+        // 清晰白底细框血条
         const barW = iconWorldSize * 1.05;
         const barH = Math.max(4, 5 / camera.zoom);
         const barX = u.position.x - barW * 0.5;
         const barY = u.position.y - iconWorldSize * 0.65 - barH;
-        ctx.fillStyle = 'rgba(0,0,0,0.75)';
+        ctx.fillStyle = '#e2e8f0';
         ctx.fillRect(barX, barY, barW, barH);
         const hpPct = Math.max(0, Math.min(1, u.hp / Math.max(1, u.maxHp)));
         ctx.fillStyle =
-          hpPct > 0.5 ? '#22c55e' : hpPct > 0.25 ? '#f59e0b' : '#ef4444';
+          hpPct > 0.5 ? '#1f6f43' : hpPct > 0.25 ? '#b45309' : '#b91c1c';
         ctx.fillRect(barX, barY, barW * hpPct, barH);
+        ctx.strokeStyle = 'rgba(15, 23, 42, 0.4)';
+        ctx.lineWidth = 0.8 / camera.zoom;
+        ctx.strokeRect(barX, barY, barW, barH);
 
-        // 姿态或上帝视角下的静默/失联标记
         const labelParts: string[] = [tpl.name];
         if (u.posture === 'concealed') labelParts.push('[隐蔽]');
         if (u.commsState !== 'active') {
           labelParts.push(`[${COMMS_BADGE_TEXT[u.commsState] || u.commsState}]`);
         }
 
-        ctx.font = `${Math.max(10, Math.round(11 / camera.zoom))}px sans-serif`;
-        ctx.fillStyle = u.commsState !== 'active' ? '#fcd34d' : '#e2e8f0';
-        ctx.fillText(
+        ctx.font = `500 ${Math.max(10, Math.round(11 / camera.zoom))}px ${CANVAS_SANS}`;
+        drawHaloText(
+          ctx,
           labelParts.join(' '),
           barX,
-          u.position.y + iconWorldSize * 0.65 + 12 / camera.zoom
+          u.position.y + iconWorldSize * 0.65 + 12 / camera.zoom,
+          u.commsState !== 'active' ? '#92400e' : '#111827',
+          3 / camera.zoom
         );
       }
 
@@ -513,8 +550,8 @@ export const TacticalCanvas: React.FC<TacticalCanvasProps> = ({
             0,
             Math.PI * 2
           );
-          ctx.strokeStyle = '#f97316';
-          ctx.lineWidth = 2.5 / camera.zoom;
+          ctx.strokeStyle = '#b45309';
+          ctx.lineWidth = 2.4 / camera.zoom;
           ctx.stroke();
         }
 
@@ -522,22 +559,27 @@ export const TacticalCanvas: React.FC<TacticalCanvasProps> = ({
         const barH = Math.max(4, 5 / camera.zoom);
         const barX = eu.position.x - barW * 0.5;
         const barY = eu.position.y - iconWorldSize * 0.65 - barH;
-        ctx.fillStyle = 'rgba(0,0,0,0.75)';
+        ctx.fillStyle = '#e2e8f0';
         ctx.fillRect(barX, barY, barW, barH);
         const hpPct = Math.max(0, Math.min(1, eu.hp / Math.max(1, eu.maxHp)));
-        ctx.fillStyle = '#f87171';
+        ctx.fillStyle = eu.faction === 'red' ? '#b91c1c' : '#1d4ed8';
         ctx.fillRect(barX, barY, barW * hpPct, barH);
+        ctx.strokeStyle = 'rgba(15, 23, 42, 0.4)';
+        ctx.lineWidth = 0.8 / camera.zoom;
+        ctx.strokeRect(barX, barY, barW, barH);
 
-        ctx.font = `${Math.max(10, Math.round(11 / camera.zoom))}px sans-serif`;
-        ctx.fillStyle = '#fca5a5';
-        ctx.fillText(
+        ctx.font = `600 ${Math.max(10, Math.round(11 / camera.zoom))}px ${CANVAS_SANS}`;
+        drawHaloText(
+          ctx,
           `${tpl.name}${eu.locatedByCounterBattery ? ' [反炮兵已锁定]' : ''}`,
           barX,
-          eu.position.y + iconWorldSize * 0.65 + 12 / camera.zoom
+          eu.position.y + iconWorldSize * 0.65 + 12 / camera.zoom,
+          eu.faction === 'red' ? '#991b1b' : '#1e3a8a',
+          3 / camera.zoom
         );
       }
 
-      // 11. 反炮兵正在定位中的雷达标记
+      // 11. 反炮兵正在定位中的标绘圈
       for (const cb of view.counterBatteryTracks) {
         ctx.save();
         ctx.beginPath();
@@ -549,26 +591,28 @@ export const TacticalCanvas: React.FC<TacticalCanvasProps> = ({
           Math.PI * 2
         );
         ctx.setLineDash([8, 6]);
-        ctx.strokeStyle = cb.located ? '#ef4444' : '#f59e0b';
-        ctx.lineWidth = 2.2 / camera.zoom;
+        ctx.strokeStyle = cb.located ? '#b91c1c' : '#b45309';
+        ctx.lineWidth = 2 / camera.zoom;
         ctx.stroke();
         ctx.setLineDash([]);
-        ctx.font = `bold ${Math.round(11 / camera.zoom)}px sans-serif`;
-        ctx.fillStyle = cb.located ? '#fca5a5' : '#fde68a';
-        ctx.fillText(
+        ctx.font = `600 ${Math.round(11 / camera.zoom)}px ${CANVAS_SANS}`;
+        drawHaloText(
+          ctx,
           cb.located
-            ? '反炮兵坐标已锁定！'
+            ? '反炮兵坐标已锁定'
             : `反炮兵测向中 (${cb.remainingLocateSec.toFixed(1)}s)`,
           cb.detectedPosition.x + 18 / camera.zoom,
-          cb.detectedPosition.y - 16 / camera.zoom
+          cb.detectedPosition.y - 16 / camera.zoom,
+          cb.located ? '#991b1b' : '#92400e',
+          3 / camera.zoom
         );
         ctx.restore();
       }
 
-      // 12. 射击弹道与爆炸特效
+      // 12. 交火射界线与落弹标绘（克制深色线条）
       for (const fx of view.recentEffects) {
         const ageTicks = Math.max(0, view.tick - fx.tick);
-        const alpha = Math.max(0.1, 1 - ageTicks / 24);
+        const alpha = Math.max(0.12, 1 - ageTicks / 24);
         ctx.save();
         ctx.globalAlpha = alpha;
 
@@ -576,8 +620,8 @@ export const TacticalCanvas: React.FC<TacticalCanvasProps> = ({
           ctx.beginPath();
           ctx.moveTo(fx.from.x, fx.from.y);
           ctx.lineTo(fx.to.x, fx.to.y);
-          ctx.strokeStyle = fx.faction === 'red' ? '#fda4af' : '#93c5fd';
-          ctx.lineWidth = 2.2 / camera.zoom;
+          ctx.strokeStyle = fx.faction === 'red' ? '#b91c1c' : '#1d4ed8';
+          ctx.lineWidth = 1.8 / camera.zoom;
           ctx.stroke();
         } else if (fx.type === 'explosion' || fx.type === 'artillery_shell') {
           if (fx.from && ageTicks < 8) {
@@ -585,8 +629,8 @@ export const TacticalCanvas: React.FC<TacticalCanvasProps> = ({
             ctx.moveTo(fx.from.x, fx.from.y);
             ctx.lineTo(fx.to.x, fx.to.y);
             ctx.setLineDash([12, 8]);
-            ctx.strokeStyle = '#fb923c';
-            ctx.lineWidth = 2 / camera.zoom;
+            ctx.strokeStyle = '#9a3412';
+            ctx.lineWidth = 1.8 / camera.zoom;
             ctx.stroke();
             ctx.setLineDash([]);
           }
@@ -594,30 +638,38 @@ export const TacticalCanvas: React.FC<TacticalCanvasProps> = ({
           ctx.beginPath();
           ctx.arc(fx.to.x, fx.to.y, r, 0, Math.PI * 2);
           ctx.fillStyle = fx.jammedReduction
-            ? 'rgba(56, 189, 248, 0.25)'
-            : 'rgba(249, 115, 22, 0.32)';
+            ? 'rgba(71, 85, 105, 0.15)'
+            : 'rgba(180, 83, 9, 0.18)';
           ctx.fill();
-          ctx.strokeStyle = fx.jammedReduction ? '#38bdf8' : '#fb923c';
-          ctx.lineWidth = 2.5 / camera.zoom;
+          ctx.strokeStyle = fx.jammedReduction ? '#475569' : '#b45309';
+          ctx.lineWidth = 2.2 / camera.zoom;
           ctx.stroke();
           if (fx.jammedReduction) {
-            ctx.font = `bold ${Math.round(12 / camera.zoom)}px sans-serif`;
-            ctx.fillStyle = '#7dd3fc';
-            ctx.fillText('干扰重叠 -99%伤害', fx.to.x - r * 0.5, fx.to.y);
+            ctx.font = `bold ${Math.round(12 / camera.zoom)}px ${CANVAS_SANS}`;
+            drawHaloText(
+              ctx,
+              '干扰重叠 -99%伤害',
+              fx.to.x - r * 0.5,
+              fx.to.y,
+              '#334155',
+              3 / camera.zoom
+            );
           }
         } else if (fx.type === 'jam_blocked') {
-          ctx.font = `bold ${Math.round(13 / camera.zoom)}px sans-serif`;
-          ctx.fillStyle = '#facc15';
-          ctx.fillText(
+          ctx.font = `bold ${Math.round(12.5 / camera.zoom)}px ${CANVAS_SANS}`;
+          drawHaloText(
+            ctx,
             '✕ 干扰区无法卫星定位，拒绝远程炮击',
             fx.to.x - 60 / camera.zoom,
-            fx.to.y
+            fx.to.y,
+            '#92400e',
+            3.5 / camera.zoom
           );
         }
         ctx.restore();
       }
 
-      // 13. 轰击地面或电子干扰瞄准准星预览
+      // 13. 轰击地面或电子干扰瞄准环
       if (hoverWorld && pointerMode !== 'normal') {
         ctx.save();
         ctx.beginPath();
@@ -629,13 +681,14 @@ export const TacticalCanvas: React.FC<TacticalCanvasProps> = ({
           Math.PI * 2
         );
         ctx.strokeStyle =
-          pointerMode === 'attack_ground' ? '#f97316' : '#38bdf8';
-        ctx.lineWidth = 2.5 / camera.zoom;
+          pointerMode === 'attack_ground' ? '#b45309' : '#243447';
+        ctx.lineWidth = 2.2 / camera.zoom;
         ctx.stroke();
         ctx.restore();
       }
 
-      ctx.strokeStyle = '#334155';
+      // 地图图廓黑灰实线框
+      ctx.strokeStyle = '#374151';
       ctx.lineWidth = 2 / camera.zoom;
       ctx.strokeRect(0, 0, map.widthMeters, map.heightMeters);
 
@@ -647,9 +700,9 @@ export const TacticalCanvas: React.FC<TacticalCanvasProps> = ({
         const y = Math.min(boxOverlay.start.y, boxOverlay.curr.y);
         const w = Math.abs(boxOverlay.curr.x - boxOverlay.start.x);
         const h = Math.abs(boxOverlay.curr.y - boxOverlay.start.y);
-        ctx.fillStyle = 'rgba(56, 189, 248, 0.14)';
+        ctx.fillStyle = 'rgba(36, 52, 71, 0.08)';
         ctx.fillRect(x, y, w, h);
-        ctx.strokeStyle = '#38bdf8';
+        ctx.strokeStyle = '#243447';
         ctx.lineWidth = 1.5;
         ctx.strokeRect(x, y, w, h);
       }
@@ -730,7 +783,6 @@ export const TacticalCanvas: React.FC<TacticalCanvasProps> = ({
         const sy = e.clientY - rect.top;
         const wp = screenToWorld(e.clientX, e.clientY);
 
-        // 中键平移，或者没有选中单位时右键拖拽平移
         if (e.button === 1 || (e.button === 2 && e.altKey)) {
           panRef.current = {
             active: true,
@@ -806,7 +858,6 @@ export const TacticalCanvas: React.FC<TacticalCanvasProps> = ({
           );
 
           if (dragDist < 6) {
-            // 单击选择单位
             const wp = screenToWorld(e.clientX, e.clientY);
             const hitR = Math.max(42, 26 / camera.zoom);
             const hit = view.visibleOwnUnits.find(
@@ -827,7 +878,6 @@ export const TacticalCanvas: React.FC<TacticalCanvasProps> = ({
               onSelectUnitIds([]);
             }
           } else {
-            // 框选启用状态的己方单位
             const minSx = Math.min(startScreen.x, currScreen.x);
             const maxSx = Math.max(startScreen.x, currScreen.x);
             const minSy = Math.min(startScreen.y, currScreen.y);
@@ -854,28 +904,32 @@ export const TacticalCanvas: React.FC<TacticalCanvasProps> = ({
       <div
         style={{
           position: 'absolute',
-          bottom: 10,
-          left: 10,
+          bottom: 12,
+          left: 12,
           display: 'flex',
           gap: 8,
           alignItems: 'center',
         }}
       >
         <button className="btn btn-sm" onClick={fitMapToScreen}>
-          重置全局视野 ({Math.round(camera.zoom * 100)}%)
+          全局纸图视野 ({Math.round(camera.zoom * 100)}%)
         </button>
         {hoverWorld && (
           <span
             style={{
-              background: 'rgba(13,19,26,0.82)',
-              padding: '3px 8px',
+              background: 'rgba(255, 255, 255, 0.94)',
+              padding: '4px 10px',
               borderRadius: 4,
-              border: '1px solid var(--border)',
-              fontSize: 11,
-              color: 'var(--text-muted)',
+              border: '1px solid var(--border-strong)',
+              fontSize: 11.5,
+              color: 'var(--text-secondary)',
+              boxShadow: '0 1px 4px rgba(15, 23, 42, 0.06)',
             }}
           >
-            坐标: ({Math.round(hoverWorld.x)}m, {Math.round(hoverWorld.y)}m) · 左键框选 · 右键移动/攻击(无选中时右键平移) · 滚轮缩放
+            <span className="font-mono">
+              ({Math.round(hoverWorld.x)}m, {Math.round(hoverWorld.y)}m)
+            </span>{' '}
+            · 左键框选 · 右键机动/攻击(空选时右键移图) · 滚轮缩放
           </span>
         )}
       </div>
